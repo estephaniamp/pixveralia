@@ -1,0 +1,5 @@
+import {createContext,useContext,useEffect,useState,useRef} from 'react';
+import {load,save} from '../services/storage';
+const Context=createContext(null);
+export const useWorkspace=()=>useContext(Context);
+export function Workspace({children}){const [data,setData]=useState(null),[error,setError]=useState(''),[busy,setBusy]=useState(false);const lock=useRef(false);useEffect(()=>{load().then(d=>setData(d||{projects:[],reviews:[]})).catch(()=>setError('No se pudo abrir el almacenamiento local.'))},[]);async function update(fn){if(lock.current)return false;lock.current=true;setBusy(true);setError('');try{const next=fn(data);await save(next);setData(next);return true}catch{setError('No se guardaron los cambios. Revisa el espacio disponible.');return false}finally{lock.current=false;setBusy(false)}}return <Context.Provider value={{data,update,busy}}>{error&&<p role="alert" className="error">{error}</p>}{data?children:<p role="status">{error?'Almacenamiento no disponible':'Cargando espacio de trabajo…'}</p>}</Context.Provider>}

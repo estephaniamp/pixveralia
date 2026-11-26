@@ -1,0 +1,117 @@
+.metric-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  min-width: 0;
+  padding: 20px;
+
+  background: #ffffff;
+  border: 1px solid #dce3ed;
+  border-radius: 14px;
+
+  box-shadow: 0 3px 8px rgba(24, 36, 61, 0.04);
+
+  transition:
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.metric-card:hover {
+  border-color: #cfc3eb;
+  box-shadow: 0 6px 20px rgba(24, 36, 61, 0.06);
+}
+
+.metric-card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+}
+
+/* Metric colors */
+
+.metric-card__icon--purple {
+  background: #eee8fa;
+  color: #7955cf;
+}
+
+.metric-card__icon--amber {
+  background: #fff4df;
+  color: #d99426;
+}
+
+.metric-card__icon--pink {
+  background: #fce8ee;
+  color: #dc5278;
+}
+
+.metric-card__icon--green {
+  background: #e5f4e9;
+  color: #45985b;
+}
+
+.metric-card__content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 4px;
+}
+
+.metric-card__value {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.5px;
+  color: var(--color-primary);
+}
+
+.metric-card__label {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--color-text-secondary);
+}
+
+/* Responsive */
+
+@media screen and (max-width: 760px) {
+  .metric-card {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .metric-card__icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+  }
+
+  .metric-card__icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .metric-card__value {
+    font-size: 24px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .metric-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .metric-card {
+    transition: none;
+  }
+}

@@ -1,0 +1,378 @@
+/* Projects page */
+
+.projects-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.projects-page h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 650;
+  color: #18243d;
+}
+
+/* Create project form */
+
+.projects-page .projects-page__form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+  padding: 24px;
+}
+
+.projects-page__form-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 4px;
+}
+
+.projects-page__form-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 48px;
+  height: 48px;
+
+  background: #e9e3f8;
+  color: #9278c8;
+  border-radius: 12px;
+}
+
+.projects-page__form-heading p {
+  margin: 5px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #64748b;
+}
+
+/* Form fields */
+
+.projects-page__field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  font-size: 13px;
+  font-weight: 500;
+  color: #18243d;
+}
+
+.projects-page__optional {
+  font-size: 12px;
+  font-weight: 400;
+  color: #64748b;
+}
+
+.projects-page__field input,
+.projects-page__field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 13px 14px;
+
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #18243d;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.projects-page__field input::placeholder,
+.projects-page__field textarea::placeholder {
+  color: #64748b;
+}
+
+.projects-page__field input:focus,
+.projects-page__field textarea:focus {
+  outline: none;
+  border-color: #a38ae3;
+  box-shadow: 0 0 0 3px rgba(163, 138, 227, 0.12);
+}
+
+.projects-page__field textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* Buttons */
+
+.projects-page__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.projects-page .projects-page__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  width: auto;
+  padding: 12px 20px;
+
+  background: #18243d;
+  color: #ffffff;
+
+  border: none;
+  border-radius: 9px;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.projects-page__button:hover:not(:disabled) {
+  background: #293b59;
+}
+
+.projects-page__button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.projects-page__button:focus-visible {
+  outline: 2px solid #a38ae3;
+  outline-offset: 3px;
+}
+
+/* Projects collection */
+
+.projects-page__collection {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.projects-page__section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.projects-page__count {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.projects-page__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* Project detail */
+
+.projects-page__back {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+
+  font-size: 13px;
+  font-weight: 500;
+  color: #7963b0;
+  text-decoration: none;
+}
+
+.projects-page__back:hover {
+  color: #59418f;
+}
+
+.projects-page .projects-page__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+  padding: 24px;
+}
+
+/* Reviews */
+
+.projects-page__reviews {
+  display: flex;
+  flex-direction: column;
+}
+
+.projects-page__review {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 6px;
+
+  border-bottom: 1px solid #edf0f5;
+  text-decoration: none;
+
+  transition: background-color 0.2s ease;
+}
+
+.projects-page__review:last-child {
+  border-bottom: none;
+}
+
+.projects-page__review:hover {
+  background: #f8f7fc;
+  border-radius: 8px;
+}
+
+.projects-page__review-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 42px;
+  height: 42px;
+
+  background: #f0edf8;
+  color: #7963b0;
+  border-radius: 10px;
+}
+
+.projects-page__review-name {
+  flex: 1;
+  min-width: 0;
+
+  font-size: 13px;
+  font-weight: 500;
+  color: #18243d;
+
+  overflow-wrap: anywhere;
+}
+
+.projects-page__review-arrow {
+  flex-shrink: 0;
+  color: #94a3b8;
+}
+
+/* Empty states */
+
+.projects-page .projects-page__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+
+  padding: 36px 20px;
+  text-align: center;
+}
+
+.projects-page__empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 76px;
+  height: 76px;
+
+  background: #f0edf8;
+  color: #9278c8;
+  border-radius: 24px;
+}
+
+.projects-page__empty h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #18243d;
+}
+
+.projects-page__empty p {
+  max-width: 300px;
+  margin: 0;
+
+  font-size: 13px;
+  line-height: 1.7;
+  color: #64748b;
+}
+
+/* Responsive */
+
+@media screen and (max-width: 1100px) {
+  .projects-page__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media screen and (max-width: 760px) {
+  .projects-page {
+    gap: 20px;
+  }
+
+  .projects-page .projects-page__form,
+  .projects-page .projects-page__panel {
+    padding: 20px;
+  }
+
+  .projects-page__form-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .projects-page__grid {
+    gap: 12px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .projects-page__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .projects-page .projects-page__form,
+  .projects-page .projects-page__panel {
+    padding: 16px;
+  }
+
+  .projects-page__actions {
+    width: 100%;
+  }
+
+  .projects-page .projects-page__button {
+    width: 100%;
+  }
+
+  .projects-page__review {
+    gap: 8px;
+  }
+
+  .projects-page__review-arrow {
+    display: none;
+  }
+
+  .projects-page__review-icon {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projects-page__button,
+  .projects-page__review,
+  .projects-page__field input,
+  .projects-page__field textarea {
+    transition: none;
+  }
+}

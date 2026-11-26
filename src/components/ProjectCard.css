@@ -1,0 +1,127 @@
+.card.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  min-width: 0;
+  padding: 14px;
+
+  text-decoration: none;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.card.project-card:hover {
+  transform: translateY(-3px);
+  border-color: #cfc3eb;
+  box-shadow: 0 8px 24px rgba(24, 36, 61, 0.08);
+}
+
+/* Cover */
+
+.project-card__cover {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 110px;
+  aspect-ratio: 2.5 / 1;
+
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+/* Color variations */
+
+.project-card__cover--0 {
+  background: linear-gradient(135deg, #eee8fa, #ded3f3);
+  color: #9278c8;
+}
+
+.project-card__cover--1 {
+  background: linear-gradient(135deg, #edf2fa, #dce7f7);
+  color: #7796c0;
+}
+
+.project-card__cover--2 {
+  background: linear-gradient(135deg, #edf6f0, #d9ebdf);
+  color: #73a590;
+}
+
+.project-card__cover--3 {
+  background: linear-gradient(135deg, #fdf2eb, #f3dfd3);
+  color: #c29478;
+}
+
+/* Decorative circles */
+
+.project-card__cover::before,
+.project-card__cover::after {
+  content: "";
+  position: absolute;
+
+  width: 140px;
+  height: 140px;
+
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.15;
+
+  pointer-events: none;
+}
+
+.project-card__cover::before {
+  top: -65px;
+  right: -30px;
+}
+
+.project-card__cover::after {
+  bottom: -85px;
+  left: -30px;
+}
+
+/* Project information */
+
+.project-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 4px 4px;
+}
+
+.project-card__name {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #18243d;
+  overflow-wrap: anywhere;
+}
+
+.project-card__details {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+
+  font-size: 12px;
+  color: #64748b;
+}
+
+.project-card__details svg {
+  color: #9278c8;
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card.project-card {
+    transition: none;
+  }
+
+  .card.project-card:hover {
+    transform: none;
+  }
+}
